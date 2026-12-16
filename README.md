@@ -1,4 +1,6 @@
 # Book Tracker
+## This is deployed in versal.
+Live : https://book-tracker-sand-xi.vercel.app/
 
 A responsive reading dashboard for tracking a personal library. The frontend is plain JavaScript modules and CSS; book records are stored by JSON Server.
 
