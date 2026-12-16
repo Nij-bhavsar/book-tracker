@@ -1,0 +1,91 @@
+# Book Tracker
+
+A responsive reading dashboard for tracking a personal library. The frontend is plain JavaScript modules and CSS; book records are stored by JSON Server.
+
+## Features
+
+- Add, edit, and delete books with title, author, reading status, and finished-book rating.
+- Filter the library by all books, to read, reading, or finished.
+- Sort by date added, title, or rating. The selected sort is saved in browser storage.
+- View library counts and average rating across rated finished books.
+- See loading skeletons, empty states, and server errors with a retry action. The initial GET retries transient errors for a waking hosted service.
+
+## Run locally
+
+Requires Node.js 18 or newer and npm.
+
+1. Install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+2. Start JSON Server in one terminal:
+
+   ```sh
+   npm run server
+   ```
+
+   It serves the local database at `http://localhost:3000/books`.
+
+3. Serve the frontend from the project directory in another terminal:
+
+   ```sh
+   python -m http.server 8080
+   ```
+
+4. To use the local JSON Server, open `http://localhost:8080/?api=http://localhost:3000/books`. Without the `api` query parameter, the frontend uses the configured deployed service, even when the frontend itself is running on localhost. Opening the HTML directly as a `file://` URL may block JavaScript modules.
+
+To rebuild the minified stylesheet after changing `src/css/input.css`:
+
+```sh
+npm run build
+```
+
+Use `npm run css` while developing to watch and rebuild CSS changes.
+
+## Tests
+
+Run the Node.js unit and integration tests:
+
+```sh
+npm test
+```
+
+The suite covers book validation and data helpers, filters and sorting, statistics, browser storage behavior, UI rendering and escaping, API request methods and retry behavior, and JSON Server CRUD against a temporary database. The temporary test database is separate from `db.json`.
+
+### Browser smoke check
+
+After starting the local frontend and API, check these interactions in a browser:
+
+1. Refresh and confirm the grid loading status and skeleton cards appear.
+2. Open the profile menu with the `N` button; close it by clicking outside and with Escape.
+3. Add a book, try a whitespace-only title, then add a finished book with a rating.
+4. Edit a book and verify its creation date sort position is preserved.
+5. Cancel a delete confirmation, then confirm another deletion.
+6. Try each status tab and sort option, then reload and check the selected sort persists.
+7. Check the empty-library view and stop the API to check the server-error message.
+8. Review the layout at desktop, tablet, and narrow mobile widths.
+
+## Deployment
+
+The frontend uses the deployed service URL configured in `src/js/api.js` by default. Update `DEPLOYED_API_URL` there if the API service URL changes. For a Render JSON Server service, use the included `npm start` script, which binds to the port provided by Render.
+
+Deploy the frontend as a static site served over HTTP or HTTPS. The frontend and API must be configured to allow cross-origin requests between their deployed origins.
+
+## Project layout
+
+```text
+src/
+  css/
+    input.css       Source styles
+    output.css      Generated stylesheet loaded by index.html
+  js/
+    api.js          JSON Server HTTP requests
+    app.js          Event handlers and application flow
+    books.js        Book validation, list operations, filtering, sorting, and statistics
+    storage.js      Saved sort preference
+    ui.js           DOM rendering and loading/error states
+db.json             Local JSON Server data
+tests/              Unit and disposable-server integration tests
+```

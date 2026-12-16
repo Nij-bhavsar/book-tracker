@@ -141,6 +141,8 @@ document.querySelector("#bookGrid").addEventListener("click", async (event) => {
   }
 });
 
+document.querySelector("#retryBtn").addEventListener("click", loadBooks);
+
 document.querySelectorAll(".tab").forEach((button) => button.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach((tab) => {
     const active = tab === button;
@@ -178,7 +180,7 @@ async function loadBooks() {
 
   if (loadFailed) {
     renderBooks(books, activeFilter, sortSelect.value, false);
-    showServerError("Unable to connect to the server. Start JSON Server with `npm run server`, then try again.");
+    showServerError("Unable to load books from the configured service. It may be waking up; wait a moment and retry.");
   } else {
     refreshBooks();
   }

@@ -10,6 +10,10 @@ function escapeHtml(value) {
 
 export function showLoading(isLoading) {
   document.querySelector("#bookGrid").setAttribute("aria-busy", String(isLoading));
+  document.querySelector("#addBtn").disabled = isLoading;
+  document.querySelector("#sortSelect").disabled = isLoading;
+  document.querySelector("#retryBtn").disabled = isLoading;
+  document.querySelectorAll(".tab").forEach((tab) => { tab.disabled = isLoading; });
 }
 
 export function showBookSkeletons(count = 6) {
@@ -32,7 +36,7 @@ export function showBookSkeletons(count = 6) {
 
 export function showServerError(message = "") {
   const error = document.querySelector("#errorNotice");
-  error.textContent = message;
+  document.querySelector("#errorMessage").textContent = message;
   error.hidden = !message;
 }
 
