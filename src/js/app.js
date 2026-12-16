@@ -4,6 +4,22 @@ import { renderBooks, showBookSkeletons, showFormError, showLoading, showServerE
 let books = [];
 let activeFilter = "all";
 let editingId = null;
+const SORT_PREFERENCE_KEY = "book-tracker-sort";
+const sortSelect = document.querySelector("#sortSelect");
+const sortOptions = new Set(["recent", "oldest", "title-asc", "title-desc", "rating-desc", "rating-asc"]);
+
+function loadSortPreference() {
+  try {
+    const preference = localStorage.getItem(SORT_PREFERENCE_KEY);
+    if (preference === "default") return "recent";
+    if (preference === "rating") return "rating-desc";
+    return sortOptions.has(preference) ? preference : "recent";
+  } catch {
+    return "recent";
+  }
+}
+
+sortSelect.value = loadSortPreference();
 
 const modal = document.querySelector("#modalBackdrop");
 const form = document.querySelector("#bookForm");
@@ -11,7 +27,7 @@ const statusInput = document.querySelector("#statusInput");
 const ratingInput = document.querySelector("#ratingInput");
 
 function refreshBooks() {
-  renderBooks(books, activeFilter, document.querySelector("#sortSelect").value);
+  renderBooks(books, activeFilter, sortSelect.value);
 }
 
 function openModal(book = null) {
@@ -84,7 +100,7 @@ form.addEventListener("submit", async (event) => {
       books = books.map((book) => String(book.id) === String(editingId) ? updated : book);
     } else {
       // POST the validated form data, then display the record returned by JSON Server.
-      const createdBook = await createBook(data);
+      const createdBook = await createBook({ ...data, createdAt: new Date().toISOString() });
       books.unshift(createdBook);
     }
     closeModal();
@@ -128,7 +144,14 @@ document.querySelectorAll(".tab").forEach((button) => button.addEventListener("c
   activeFilter = button.dataset.filter;
   refreshBooks();
 }));
-document.querySelector("#sortSelect").addEventListener("change", refreshBooks);
+sortSelect.addEventListener("change", () => {
+  try {
+    localStorage.setItem(SORT_PREFERENCE_KEY, sortSelect.value);
+  } catch {
+    // Sorting still works when browser storage is unavailable.
+  }
+  refreshBooks();
+});
 
 async function loadBooks() {
   const minimumLoadingMs = 400;
@@ -152,7 +175,7 @@ async function loadBooks() {
   }
 
   if (loadFailed) {
-    renderBooks(books, activeFilter, document.querySelector("#sortSelect").value, false);
+    renderBooks(books, activeFilter, sortSelect.value, false);
     showServerError("Unable to connect to the server. Start JSON Server with `npm run server`, then try again.");
   } else {
     refreshBooks();

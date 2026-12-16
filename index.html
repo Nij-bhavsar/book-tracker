@@ -41,7 +41,14 @@
                     <button class="tab" type="button" data-filter="reading" aria-pressed="false">Reading</button>
                     <button class="tab" type="button" data-filter="finished" aria-pressed="false">Finished</button>
                 </div>
-                <label class="sort-wrap">Sort by <select id="sortSelect"><option value="default">Recently added</option><option value="rating">Rating: highest first</option></select></label>
+                <label class="sort-wrap">Sort by <select id="sortSelect">
+                    <option value="recent">Recently added</option>
+                    <option value="oldest">Oldest added</option>
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="title-desc">Title: Z to A</option>
+                    <option value="rating-desc">Rating: highest first</option>
+                    <option value="rating-asc">Rating: lowest first</option>
+                </select></label>
             </div>
             <div class="book-grid" id="bookGrid" aria-live="polite"></div>
         </section>
