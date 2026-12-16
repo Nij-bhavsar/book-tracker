@@ -1,3 +1,19 @@
 {
-  "books": []
+  "books": [
+    {
+      "title": "Indian",
+      "author": "Narendra Modi",
+      "status": "to-read",
+      "rating": 0,
+      "id": "1CcHvwlVmjc"
+    },
+    {
+      "title": "TMKOC",
+      "author": "Tarakbhai Mehta",
+      "status": "to-read",
+      "rating": 0,
+      "id": "MqhfgvQTLXo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
