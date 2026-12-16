@@ -54,7 +54,7 @@ Run the Node.js unit and integration tests:
 npm test
 ```
 
-The suite covers book validation and data helpers, filters and sorting, statistics, browser storage behavior, UI rendering and escaping, API request methods and retry behavior, and JSON Server CRUD against a temporary database. The temporary test database is separate from `db.json`.
+The suite covers book validation and data helpers, filters and sorting, statistics, browser storage behavior, UI rendering and escaping, API request methods and retry behavior, JSON Server CRUD, and record persistence across a server restart. Integration tests use temporary databases separate from `db.json`.
 
 ### Browser smoke check
 
@@ -71,7 +71,19 @@ After starting the local frontend and API, check these interactions in a browser
 
 ## Deployment
 
-The frontend uses the deployed service URL configured in `src/js/api.js` by default. Update `DEPLOYED_API_URL` there if the API service URL changes. For a Render JSON Server service, use the included `npm start` script, which binds to the port provided by Render.
+The frontend uses the deployed service URL configured in `src/js/api.js` by default. Update `DEPLOYED_API_URL` there if the API service URL changes.
+
+### Keep Render book data across restarts
+
+Render's normal service filesystem is temporary. To keep JSON Server's file-backed records across restarts and deploys:
+
+1. Attach a Render persistent disk to the JSON Server web service with mount path `/var/data`.
+2. Add the environment variable `BOOK_TRACKER_DATA_DIR=/var/data` to that service.
+3. Set the service start command to `npm start` and redeploy.
+
+The `npm start` server writes its database to `$BOOK_TRACKER_DATA_DIR/db.json`. It copies the repository's `db.json` seed into the disk only when that file does not already exist, so restarts do not replace saved records. Local `npm run server` continues to use the project `db.json`.
+
+Render persistent disks are available on paid services; Free services do not support them. If this service must remain on the Free plan, a file-backed JSON Server cannot guarantee persistence. Use a persistent database service instead. See [Render persistent disk documentation](https://render.com/docs/disks).
 
 Deploy the frontend as a static site served over HTTP or HTTPS. The frontend and API must be configured to allow cross-origin requests between their deployed origins.
 
@@ -88,6 +100,7 @@ src/
     books.js        Book validation, list operations, filtering, sorting, and statistics
     storage.js      Saved sort preference
     ui.js           DOM rendering and loading/error states
+  server.js         Persistent-disk-aware JSON Server entry point for npm start
 db.json             Local JSON Server data
 tests/              Unit and disposable-server integration tests
 ```
