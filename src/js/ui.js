@@ -56,11 +56,32 @@ function updateStats(books) {
   stars.setAttribute("aria-label", finished.length ? `Average ${average.toFixed(1)} out of 5` : "No ratings yet");
 }
 
-export function renderBooks(books, activeFilter = "all", sortBy = "default", showEmptyState = true) {
+export function renderBooks(books, activeFilter = "all", sortBy = "recent", showEmptyState = true) {
   let visible = books.filter((book) => activeFilter === "all" || book.status === activeFilter);
-  if (sortBy === "rating") {
-    visible = [...visible].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-  }
+  const indexedBooks = visible.map((book, index) => ({ book, index }));
+  const dateSort = sortBy === "recent" || sortBy === "oldest";
+  const direction = sortBy === "recent" || sortBy === "rating-desc" || sortBy === "title-desc" ? -1 : 1;
+  visible = indexedBooks.sort((a, b) => {
+    if (dateSort) {
+      const dateA = Date.parse(a.book.createdAt);
+      const dateB = Date.parse(b.book.createdAt);
+      const hasDateA = Number.isFinite(dateA);
+      const hasDateB = Number.isFinite(dateB);
+      if (hasDateA && hasDateB && dateA !== dateB) return (dateA - dateB) * direction;
+      if (hasDateA !== hasDateB) {
+        // Treat legacy records without timestamps as older than newly added books.
+        const aFirst = sortBy === "recent" ? hasDateA : !hasDateA;
+        return aFirst ? -1 : 1;
+      }
+    } else if (sortBy === "title-asc" || sortBy === "title-desc") {
+      const titleOrder = String(a.book.title ?? "").localeCompare(String(b.book.title ?? ""), undefined, { sensitivity: "base" });
+      if (titleOrder !== 0) return titleOrder * direction;
+    } else if (sortBy === "rating-asc" || sortBy === "rating-desc") {
+      const ratingOrder = (Number(a.book.rating) || 0) - (Number(b.book.rating) || 0);
+      if (ratingOrder !== 0) return ratingOrder * direction;
+    }
+    return a.index - b.index;
+  }).map(({ book }) => book);
 
   document.querySelector("#visibleCount").textContent = `${visible.length} ${visible.length === 1 ? "book" : "books"}`;
   const grid = document.querySelector("#bookGrid");
