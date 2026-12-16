@@ -1,0 +1,1 @@
+console.log("Book Tracker application started.");

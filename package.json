@@ -1,0 +1,16 @@
+{
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "json-server": "^1.0.0-beta.15",
+    "tailwindcss": "^4.3.5"
+  },
+
+  "name": "book-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "json-server db.json --port 3000",
+    "css": "tailwindcss -i ./src/css/input.css -o ./src/css/output.css --watch"
+}
+}
