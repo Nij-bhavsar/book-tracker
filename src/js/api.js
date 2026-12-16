@@ -1,4 +1,10 @@
-const API_URL = "https://book-tracker-jupn.onrender.com/books";
+const DEPLOYED_API_URL = "https://book-tracker-jupn.onrender.com/books";
+
+function getApiUrl() {
+  if (globalThis.BOOK_TRACKER_API_URL) return globalThis.BOOK_TRACKER_API_URL;
+  const localOverride = new URLSearchParams(globalThis.location?.search ?? "").get("api");
+  return localOverride || DEPLOYED_API_URL;
+}
 
 /**
  * Fetch API overview: fetch() sends the HTTP request and returns a Promise.
@@ -11,7 +17,9 @@ async function request(url, options = {}) {
   });
 
   if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
+    const error = new Error(`Request failed with status ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
 
   return response.status === 204 ? null : response.json();
@@ -19,20 +27,32 @@ async function request(url, options = {}) {
 
 // GET: fetch all books from the JSON Server API.
 export function getBooks() {
-  return request(API_URL);
+  return requestWithRetry(getApiUrl());
+}
+
+async function requestWithRetry(url, maxAttempts = 3) {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      return await request(url);
+    } catch (error) {
+      const isServerError = !error.status || error.status >= 500;
+      if (!isServerError || attempt === maxAttempts - 1) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 800 * (attempt + 1)));
+    }
+  }
 }
 
 export function createBook(book) {
-  return request(API_URL, { method: "POST", body: JSON.stringify(book) });
+  return request(getApiUrl(), { method: "POST", body: JSON.stringify(book) });
 }
 
 export function updateBook(id, book) {
-  return request(`${API_URL}/${encodeURIComponent(id)}`, {
+  return request(`${getApiUrl()}/${encodeURIComponent(id)}`, {
     method: "PUT",
     body: JSON.stringify(book),
   });
 }
 
 export function deleteBook(id) {
-  return request(`${API_URL}/${encodeURIComponent(id)}`, { method: "DELETE" });
+  return request(`${getApiUrl()}/${encodeURIComponent(id)}`, { method: "DELETE" });
 }

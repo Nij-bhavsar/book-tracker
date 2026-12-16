@@ -41,7 +41,7 @@
 
         <section aria-labelledby="library-title">
             <div class="library-head"><h2 id="library-title">My Books <span class="count" id="visibleCount">0 books</span></h2></div>
-            <p class="notice error" id="errorNotice" role="alert" hidden>Unable to connect to the server. Check that JSON Server is running, then try again.</p>
+            <div class="notice error error-notice" id="errorNotice" role="alert" hidden><span id="errorMessage">Unable to connect to the server.</span><button class="retry-button" id="retryBtn" type="button">Retry</button></div>
             <div class="controls">
                 <div class="tabs" role="group" aria-label="Filter books">
                     <button class="tab active" type="button" data-filter="all" aria-pressed="true">All books</button>
