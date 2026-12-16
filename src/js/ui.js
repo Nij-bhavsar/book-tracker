@@ -42,8 +42,11 @@ export function showFormError(message = "") {
 
 function updateStats(books) {
   const finished = books.filter((book) => book.status === "finished");
-  const average = finished.length
-    ? finished.reduce((sum, book) => sum + (Number(book.rating) || 0), 0) / finished.length
+  const ratings = finished
+    .map((book) => Number(book.rating))
+    .filter((rating) => Number.isInteger(rating) && rating >= 1 && rating <= 5);
+  const average = ratings.length
+    ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
     : 0;
   document.querySelector("#totalCount").textContent = books.length;
   document.querySelector("#toReadCount").textContent = books.filter((book) => book.status === "to-read").length;
@@ -53,7 +56,7 @@ function updateStats(books) {
   const rounded = Math.round(average);
   const stars = document.querySelector("#averageStars");
   stars.textContent = `${"★".repeat(rounded)}${"☆".repeat(5 - rounded)}`;
-  stars.setAttribute("aria-label", finished.length ? `Average ${average.toFixed(1)} out of 5` : "No ratings yet");
+  stars.setAttribute("aria-label", ratings.length ? `Average ${average.toFixed(1)} out of 5` : "No ratings yet");
 }
 
 export function renderBooks(books, activeFilter = "all", sortBy = "recent", showEmptyState = true) {
