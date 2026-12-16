@@ -10,8 +10,16 @@
 <body>
     <main class="app">
         <header class="topbar">
-            <a class="brand" href="#" aria-label="Book Tracker home"><span class="brand-icon" aria-hidden="true">▤</span><span>book<span class="brand-light">tracker</span></span></a>
-            <div class="top-right"><span>My reading space</span><span class="avatar" aria-label="Your profile">N</span></div>
+            <a class="brand" href="index.html" aria-label="Book Tracker home"><span class="brand-icon" aria-hidden="true">▤</span><span>book<span class="brand-light">tracker</span></span></a>
+            <div class="top-right">
+                <span>My reading space</span>
+                <div class="profile-wrap">
+                    <button class="avatar profile-trigger" id="profileButton" type="button" aria-label="Open profile menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="profileMenu">N</button>
+                    <div class="profile-menu" id="profileMenu" role="dialog" aria-label="Profile" hidden>
+                        <div class="profile-menu-user"><span class="profile-menu-avatar" aria-hidden="true">N</span><div><strong>Nij Bhavsar</strong><span>Reader</span></div></div>
+                    </div>
+                </div>
+            </div>
         </header>
 
         <section class="intro" aria-labelledby="page-title">
