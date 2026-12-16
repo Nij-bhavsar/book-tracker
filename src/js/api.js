@@ -28,7 +28,7 @@ export function createBook(book) {
 
 export function updateBook(id, book) {
   return request(`${API_URL}/${encodeURIComponent(id)}`, {
-    method: "PATCH",
+    method: "PUT",
     body: JSON.stringify(book),
   });
 }
