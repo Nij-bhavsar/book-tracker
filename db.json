@@ -13,13 +13,6 @@
       "status": "finished",
       "rating": 5,
       "id": "MqhfgvQTLXo"
-    },
-    {
-      "title": "Mahabharat",
-      "author": "Ved Vyas",
-      "status": "to-read",
-      "rating": 0,
-      "id": "keolf9ikcDA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
