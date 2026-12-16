@@ -52,14 +52,24 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const status = statusInput.value;
   const rating = status === "finished" ? Number(ratingInput.value) : 0;
-  if (status === "finished" && rating < 1) {
+  const title = document.querySelector("#titleInput").value.trim();
+  const author = document.querySelector("#authorInput").value.trim();
+
+  if (!title || !author) {
+    showFormError("Enter both a book title and an author.");
+    (!title ? document.querySelector("#titleInput") : document.querySelector("#authorInput")).focus();
+    return;
+  }
+
+  if (status === "finished" && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
     showFormError("Choose a rating from 1 to 5 for a finished book.");
+    ratingInput.focus();
     return;
   }
 
   const data = {
-    title: document.querySelector("#titleInput").value.trim(),
-    author: document.querySelector("#authorInput").value.trim(),
+    title,
+    author,
     status,
     rating,
   };
@@ -73,7 +83,9 @@ form.addEventListener("submit", async (event) => {
       const updated = await updateBook(editingId, data);
       books = books.map((book) => String(book.id) === String(editingId) ? updated : book);
     } else {
-      books.unshift(await createBook(data));
+      // POST the validated form data, then display the record returned by JSON Server.
+      const createdBook = await createBook(data);
+      books.unshift(createdBook);
     }
     closeModal();
     showServerError();
