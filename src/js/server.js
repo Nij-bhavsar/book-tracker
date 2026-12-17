@@ -9,7 +9,9 @@ if (process.env.RENDER === "true" && !configuredDataDirectory) {
   process.exit(1);
 }
 
-const dataDirectory = resolve(configuredDataDirectory || process.cwd());
+// Keep local runtime data outside the repository so branch merges and pulls do
+// not replace books with the tracked starter db.json file.
+const dataDirectory = resolve(configuredDataDirectory || ".data");
 const databasePath = join(dataDirectory, "db.json");
 const seedDatabasePath = resolve(process.cwd(), "db.json");
 
