@@ -49,14 +49,14 @@
                     <button class="tab" type="button" data-filter="reading" aria-pressed="false">Reading</button>
                     <button class="tab" type="button" data-filter="finished" aria-pressed="false">Finished</button>
                 </div>
-                <label class="sort-wrap">Sort by <select id="sortSelect">
+                <div class="sort-wrap"><span id="sortSelectLabel">Sort by</span><select id="sortSelect" aria-labelledby="sortSelectLabel">
                     <option value="recent">Recently added</option>
                     <option value="oldest">Oldest added</option>
                     <option value="title-asc">Title: A to Z</option>
                     <option value="title-desc">Title: Z to A</option>
                     <option value="rating-desc">Rating: highest first</option>
                     <option value="rating-asc">Rating: lowest first</option>
-                </select></label>
+                </select></div>
             </div>
             <div class="book-grid" id="bookGrid" aria-live="polite"></div>
         </section>
@@ -69,8 +69,8 @@
             <p class="notice error form-error" id="formError" role="alert" hidden></p>
             <div class="field"><label for="titleInput">Book title</label><input id="titleInput" name="title" required maxlength="90" placeholder="e.g. Atomic Habits"></div>
             <div class="field"><label for="authorInput">Author</label><input id="authorInput" name="author" required maxlength="70" placeholder="e.g. James Clear"></div>
-            <div class="field"><label for="statusInput">Reading status</label><select id="statusInput" name="status"><option value="to-read">To read</option><option value="reading">Reading</option><option value="finished">Finished</option></select></div>
-            <div class="field"><label for="ratingInput">Rating <span class="field-hint">(finished books only)</span></label><select id="ratingInput" name="rating"><option value="0">Not rated</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div>
+            <div class="field"><label id="statusInputLabel" for="statusInput">Reading status</label><select id="statusInput" name="status" aria-labelledby="statusInputLabel"><option value="to-read">To read</option><option value="reading">Reading</option><option value="finished">Finished</option></select></div>
+            <div class="field"><label id="ratingInputLabel" for="ratingInput">Rating <span class="field-hint">(finished books only)</span></label><select id="ratingInput" name="rating" aria-labelledby="ratingInputLabel"><option value="0">Not rated</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div>
             <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" id="saveBtn" type="submit">Save book</button></div>
         </form>
     </div>
