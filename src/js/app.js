@@ -7,8 +7,9 @@ import {
   updateBookRecord,
   validateBookDetails,
 } from "./books.js";
+import { findCoverId } from "./covers.js";
 import { loadSortPreference, saveSortPreference } from "./storage.js";
-import { renderBooks, showBookSkeletons, showFormError, showLoading, showServerError } from "./ui.js";
+import { handleCoverImageError, renderBooks, showBookSkeletons, showFormError, showLoading, showServerError } from "./ui.js";
 
 let books = [];
 let activeFilter = "all";
@@ -35,6 +36,18 @@ document.addEventListener("click", (event) => {
 
 function refreshBooks() {
   renderBooks(books, activeFilter, sortSelect.value);
+}
+
+async function resolveMissingBookCovers() {
+  const unresolved = books.filter((book) => !book.isbn && !book.coverId);
+  const matches = await Promise.all(unresolved.map(async (book) => ({ book, coverId: await findCoverId(book) })));
+  let foundCover = false;
+  for (const { book, coverId } of matches) {
+    if (!coverId) continue;
+    book.coverId = coverId;
+    foundCover = true;
+  }
+  if (foundCover) refreshBooks();
 }
 
 function openModal(book = null) {
@@ -112,6 +125,7 @@ form.addEventListener("submit", async (event) => {
     closeModal();
     showServerError();
     refreshBooks();
+    void resolveMissingBookCovers();
   } catch {
     showFormError("Could not save the book. Check that the server is running and try again.");
   } finally {
@@ -140,6 +154,7 @@ document.querySelector("#bookGrid").addEventListener("click", async (event) => {
     }
   }
 });
+document.querySelector("#bookGrid").addEventListener("error", handleCoverImageError, true);
 
 document.querySelector("#retryBtn").addEventListener("click", loadBooks);
 
@@ -183,6 +198,7 @@ async function loadBooks() {
     showServerError("Unable to load books from the configured service. It may be waking up; wait a moment and retry.");
   } else {
     refreshBooks();
+    void resolveMissingBookCovers();
   }
   showLoading(false);
 }

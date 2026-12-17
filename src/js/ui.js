@@ -1,6 +1,8 @@
 import { getBookStats, getVisibleBooks } from "./books.js";
+import { getCoverImageUrl } from "./covers.js";
 
 const covers = ["one", "two", "three", "four", "five", "six"];
+const DEFAULT_COVER_URL = "./src/assets/defaultposter.webp";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -46,6 +48,14 @@ export function showFormError(message = "") {
   error.hidden = !message;
 }
 
+export function handleCoverImageError(event) {
+  const image = event.target;
+  if (!image?.dataset?.fallbackSrc) return;
+  image.src = image.dataset.fallbackSrc;
+  image.alt = `Default cover for ${image.dataset.bookTitle || "book"}`;
+  delete image.dataset.fallbackSrc;
+}
+
 function renderStats(books) {
   const stats = getBookStats(books);
   document.querySelector("#totalCount").textContent = stats.total;
@@ -79,8 +89,14 @@ export function renderBooks(books, activeFilter = "all", sortBy = "recent", show
     const rating = score
       ? `<span class="stars" aria-label="${score} out of 5 stars">${"★".repeat(score)}${"☆".repeat(5 - score)}</span>`
       : "Not rated";
+    const coverUrl = getCoverImageUrl(book);
+    const hasRemoteCover = Boolean(book.isbn || book.coverId);
+    const coverAlt = hasRemoteCover ? `Cover of ${book.title}` : `Default cover for ${book.title}`;
+    const fallbackAttrs = hasRemoteCover
+      ? `data-fallback-src="${DEFAULT_COVER_URL}" data-book-title="${escapeHtml(book.title)}"`
+      : "";
     return `<article class="panel book">
-      <div class="cover ${covers[index % covers.length]}" aria-hidden="true">${escapeHtml(book.title)}</div>
+      <div class="cover ${covers[index % covers.length]}"><img class="cover-image" src="${coverUrl}" alt="${escapeHtml(coverAlt)}" loading="lazy" ${fallbackAttrs}></div>
       <div class="book-info">
         <div class="book-top"><div><div class="book-title">${escapeHtml(book.title)}</div><div class="author">${escapeHtml(book.author)}</div></div><span class="status ${escapeHtml(book.status)}">${statusLabel}</span></div>
         <div class="book-bottom"><div class="rating">${rating}</div><div class="actions"><button class="icon-btn" type="button" title="Edit book" aria-label="Edit ${escapeHtml(book.title)}" data-edit="${escapeHtml(book.id)}">✎</button><button class="icon-btn" type="button" title="Delete book" aria-label="Delete ${escapeHtml(book.title)}" data-delete="${escapeHtml(book.id)}">⌫</button></div></div>

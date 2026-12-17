@@ -5,6 +5,7 @@ A responsive reading dashboard for tracking a personal library. The frontend is 
 ## Features
 
 - Add, edit, and delete books with title, author, reading status, and finished-book rating.
+- Automatically find book cover images from Open Library by exact title/author match after submission, with `src/assets/defaultposter.webp` as the fallback.
 - Filter the library by all books, to read, reading, or finished.
 - Sort by date added, title, or rating. The selected sort is saved in browser storage.
 - View library counts and average rating across rated finished books.
@@ -89,6 +90,8 @@ Deploy the frontend as a static site served over HTTP or HTTPS. The frontend and
 
 ```text
 src/
+  assets/
+    defaultposter.webp Default image used when a real cover is unavailable
   css/
     input.css       Source styles
     output.css      Generated stylesheet loaded by index.html
@@ -96,6 +99,7 @@ src/
     api.js          JSON Server HTTP requests
     app.js          Event handlers and application flow
     books.js        Book validation, list operations, filtering, sorting, and statistics
+    covers.js       Open Library cover lookup and image URL selection
     storage.js      Saved sort preference
     ui.js           DOM rendering and loading/error states
   server.js         Persistent-disk-aware JSON Server entry point for npm start

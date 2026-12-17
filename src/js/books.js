@@ -1,5 +1,9 @@
 const VALID_STATUSES = new Set(["to-read", "reading", "finished"]);
 
+export function normalizeIsbn(value = "") {
+  return String(value ?? "").replace(/[\s-]/g, "").toUpperCase();
+}
+
 export function validateBookDetails({ title, author, status, rating }) {
   if (!String(title ?? "").trim() || !String(author ?? "").trim()) {
     return "Enter both a book title and an author.";
@@ -31,6 +35,8 @@ export function updateBookRecord({ title, author, status, rating }, previousBook
     rating: status === "finished" ? Number(rating) : 0,
   };
   if (previousBook?.createdAt) updated.createdAt = previousBook.createdAt;
+  if (previousBook?.isbn) updated.isbn = normalizeIsbn(previousBook.isbn);
+  if (previousBook?.coverId) updated.coverId = previousBook.coverId;
   return updated;
 }
 
