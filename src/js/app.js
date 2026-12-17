@@ -8,14 +8,17 @@ import {
   validateBookDetails,
 } from "./books.js";
 import { findCoverId } from "./covers.js";
+import { focusCustomSelect, initCustomSelects, syncCustomSelect } from "./custom-select.js";
 import { loadSortPreference, saveSortPreference } from "./storage.js";
 import { handleCoverImageError, renderBooks, showBookSkeletons, showFormError, showLoading, showServerError } from "./ui.js";
 
 let books = [];
 let activeFilter = "all";
 let editingId = null;
+initCustomSelects();
 const sortSelect = document.querySelector("#sortSelect");
 sortSelect.value = loadSortPreference();
+syncCustomSelect(sortSelect);
 
 const modal = document.querySelector("#modalBackdrop");
 const form = document.querySelector("#bookForm");
@@ -57,7 +60,9 @@ function openModal(book = null) {
   document.querySelector("#titleInput").value = book?.title || "";
   document.querySelector("#authorInput").value = book?.author || "";
   statusInput.value = book?.status || "to-read";
+  syncCustomSelect(statusInput);
   ratingInput.value = String(book?.rating || 0);
+  syncCustomSelect(ratingInput);
   showFormError();
   updateRatingAvailability();
   modal.hidden = false;
@@ -75,6 +80,7 @@ function updateRatingAvailability() {
   const finished = statusInput.value === "finished";
   ratingInput.disabled = !finished;
   if (!finished) ratingInput.value = "0";
+  syncCustomSelect(ratingInput);
 }
 
 document.querySelector("#addBtn").addEventListener("click", () => openModal());
@@ -103,7 +109,7 @@ form.addEventListener("submit", async (event) => {
     showFormError(validationError);
     if (!title) document.querySelector("#titleInput").focus();
     else if (!author) document.querySelector("#authorInput").focus();
-    else ratingInput.focus();
+    else focusCustomSelect(ratingInput);
     return;
   }
 
