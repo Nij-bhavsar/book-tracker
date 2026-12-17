@@ -27,7 +27,7 @@ Requires Node.js 18 or newer and npm.
    npm run server
    ```
 
-   It serves the local database at `http://localhost:3000/books`.
+   It serves the local database at `http://localhost:3000/books`. Runtime data is stored in the ignored `.data/db.json` file, so Git merges and pulls do not replace it with starter data.
 
 3. Serve the frontend from the project directory in another terminal:
 
@@ -80,7 +80,7 @@ Render's normal service filesystem is temporary. To keep JSON Server's file-back
 2. Add the environment variable `BOOK_TRACKER_DATA_DIR=/var/data` to that service.
 3. Set the service start command to `npm start` and redeploy.
 
-The `npm start` server writes its database to `$BOOK_TRACKER_DATA_DIR/db.json`. It copies the repository's `db.json` seed into the disk only when that file does not already exist, so restarts do not replace saved records. Local `npm run server` continues to use the project `db.json`.
+The `npm start` server writes its database to `$BOOK_TRACKER_DATA_DIR/db.json`. It copies the repository's `db.json` seed into the disk only when that file does not already exist, so restarts and redeploys do not replace saved records. Locally, `npm run server` uses `.data/db.json` for the same reason; the folder is ignored by Git. Make sure the Render service has a persistent disk mounted at the configured path. Without one, Render can still discard its filesystem during redeploys.
 
 Render persistent disks are available on paid services; Free services do not support them. If this service must remain on the Free plan, a file-backed JSON Server cannot guarantee persistence. Use a persistent database service instead. See [Render persistent disk documentation](https://render.com/docs/disks).
 
@@ -102,7 +102,7 @@ src/
     covers.js       Open Library cover lookup and image URL selection
     storage.js      Saved sort preference
     ui.js           DOM rendering and loading/error states
-  server.js         Persistent-disk-aware JSON Server entry point for npm start
+  server.js         Persistent-disk-aware JSON Server entry point for npm start and npm run server
 db.json             Local JSON Server data
 tests/              Unit and disposable-server integration tests
 ```
