@@ -22,25 +22,24 @@
             </div>
         </header>
 
+        <div class="dashboard-layout">
+            <aside class="panel stats-panel" aria-labelledby="page-title">
         <section class="intro" aria-labelledby="page-title">
             <div><p class="eyebrow">Your personal library</p><h1 id="page-title">Your Reading Journey</h1><p class="sub">Keep track of what you read and what comes next.</p></div>
-            <button class="primary" id="addBtn" type="button"><span aria-hidden="true">＋</span> Add a book</button>
         </section>
-
         <section class="stats" aria-label="Reading statistics">
             <article class="stat"><div class="stat-head"><span>Total books</span><span class="stat-icon" aria-hidden="true">▤</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-note">In your library</div></article>
             <article class="stat"><div class="stat-head"><span>To read</span><span class="stat-icon" aria-hidden="true">◷</span></div><div class="stat-number" id="toReadCount">0</div><div class="stat-note">Waiting on your list</div></article>
             <article class="stat"><div class="stat-head"><span>Currently reading</span><span class="stat-icon" aria-hidden="true">◧</span></div><div class="stat-number" id="readingCount">0</div><div class="stat-note">Books in progress</div></article>
             <article class="stat"><div class="stat-head"><span>Finished</span><span class="stat-icon" aria-hidden="true">✓</span></div><div class="stat-number" id="finishedCount">0</div><div class="stat-note">Books completed</div></article>
         </section>
-
         <section class="panel average" aria-label="Average rating">
             <div><div class="average-title">Average rating <span class="gold" aria-hidden="true">✦</span></div><div class="average-sub">Your rating across finished books</div></div>
             <div class="average-result"><div class="average-value" id="averageRating">0.0 <span>/ 5</span></div><div class="stars" id="averageStars" aria-label="No ratings yet">☆☆☆☆☆</div></div>
         </section>
-
-        <section aria-labelledby="library-title">
-            <div class="library-head"><h2 id="library-title">My Books <span class="count" id="visibleCount">0 books</span></h2></div>
+            </aside>
+        <section class="panel books-panel" aria-labelledby="library-title">
+            <div class="library-head"><h2 id="library-title">My Books <span class="count" id="visibleCount">0 books</span></h2><button class="primary" id="addBtn" type="button">+ Add a book</button></div>
             <div class="notice error error-notice" id="errorNotice" role="alert" hidden><span id="errorMessage">Unable to connect to the server.</span><button class="retry-button" id="retryBtn" type="button">Retry</button></div>
             <div class="controls">
                 <div class="tabs" role="group" aria-label="Filter books">
@@ -60,6 +59,8 @@
             </div>
             <div class="book-grid" id="bookGrid" aria-live="polite"></div>
         </section>
+
+        </div>
         <p class="footer-note">A little progress each day adds up to a lot of pages. Cover images from <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>.</p>
     </main>
 
