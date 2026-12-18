@@ -1,4 +1,4 @@
-const DEPLOYED_API_URL = "https://book-tracker-jupn.onrender.com/books";
+const DEPLOYED_API_URL = "https://book-tracker-api-1.onrender.com/books";
 
 function getApiUrl() {
   if (globalThis.BOOK_TRACKER_API_URL) return globalThis.BOOK_TRACKER_API_URL;
