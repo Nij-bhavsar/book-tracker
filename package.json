@@ -1,7 +1,6 @@
 {
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "json-server": "0.17.4",
     "tailwindcss": "^4.3.5"
   },
   "name": "book-tracker",
@@ -14,5 +13,8 @@
     "build": "tailwindcss -i ./src/css/input.css -o ./src/css/output.css --minify",
     "test": "node --test",
     "start": "node src/js/server.js"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
   }
 }

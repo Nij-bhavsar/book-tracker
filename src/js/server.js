@@ -29,7 +29,41 @@ try {
 
 const server = jsonServer.create();
 const router = jsonServer.router(databasePath);
-server.use(jsonServer.defaults());
+function normalizeOrigin(value) {
+  try {
+    return new URL(value.trim()).origin;
+  } catch {
+    return null;
+  }
+}
+
+const allowedOrigins = new Set([
+  "https://book-tracker-sand-xi.vercel.app",
+  "http://localhost:8080",
+  "http://127.0.0.1:8080",
+  ...(process.env.FRONTEND_ORIGIN || "").split(","),
+].map(normalizeOrigin).filter(Boolean));
+
+server.use((request, response, next) => {
+  const origin = request.headers.origin;
+  const originAllowed = !origin || allowedOrigins.has(normalizeOrigin(origin));
+
+  if (origin && originAllowed) {
+    response.setHeader("Access-Control-Allow-Origin", origin);
+    response.setHeader("Vary", "Origin");
+  }
+
+  if (request.method === "OPTIONS") {
+    if (!originAllowed) return response.sendStatus(403);
+    response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    return response.status(204).end();
+  }
+
+  return next();
+});
+
+server.use(jsonServer.defaults({ noCors: true }));
 server.use(router);
 
 const port = Number(process.env.PORT) || 3000;
