@@ -33,7 +33,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .stats-panel { display: flex; flex-direction: column; }
 .books-panel { display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 750; font-size: 19px; letter-spacing: -.4px; }
-.brand-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: #242b3b; color: white; font-size: 19px; }
+.brand-icon { display: block; width: 39px; height: 39px; border-radius: 12px; object-fit: cover; }
 .brand-light { color: #77808d; font-weight: 450; }
 .top-right { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; }
 .avatar { width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center; background: #e8eaff; color: #4858bd; font-weight: 700; }
