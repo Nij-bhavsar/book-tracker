@@ -33,7 +33,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .stats-panel { display: flex; flex-direction: column; }
 .books-panel { display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 750; font-size: 19px; letter-spacing: -.4px; }
-.brand-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: #242b3b; color: white; font-size: 19px; }
+.brand-icon { display: block; width: 39px; height: 39px; border-radius: 12px; object-fit: cover; }
 .brand-light { color: #77808d; font-weight: 450; }
 .top-right { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; }
 .avatar { width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center; background: #e8eaff; color: #4858bd; font-weight: 700; }
@@ -562,31 +562,32 @@ body { background: var(--bg); color: var(--ink); }
 }
 
 @media (max-width: 1000px) {
-  .dashboard-layout { flex: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(250px, .9fr) minmax(0, 1.1fr); }
-  .stats-panel, .books-panel { min-height: 0; }
+  .app { height: auto; min-height: 100svh; overflow: visible; }
+  .dashboard-layout { flex: initial; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .stats-panel, .books-panel { min-height: auto; overflow: visible; }
   .stats-panel { gap: 0; }
-  .average { margin-top: auto; }
-  .book-grid { flex: 1; min-height: 0; overflow-y: auto; }
+  .average { margin-top: 8px; }
+  .book-grid { flex: initial; min-height: 220px; overflow: visible; }
 }
 @media (max-width: 650px) {
-  .app { padding: 10px 12px 8px; }
+  .app { padding: 12px 12px 20px; }
   .topbar { margin-bottom: 9px; }
-  .dashboard-layout { grid-template-rows: minmax(245px, .92fr) minmax(0, 1.08fr); gap: 10px; }
+  .dashboard-layout { gap: 12px; }
   .stats-panel, .books-panel { padding: 12px; border-radius: 12px; }
   .intro { margin-bottom: 10px; }
   .eyebrow { margin-bottom: 5px; }
   h1 { margin-bottom: 4px; font-size: 22px; }
   .sub { font-size: 12px; }
   .stats { gap: 10px; }
-  .stat { min-height: 72px; padding: 9px 11px; }
+  .stat { min-height: 88px; padding: 10px 11px; }
   .stat-icon { width: 25px; height: 25px; }
   .stat-number { margin-top: 4px; font-size: 20px; }
-  .stat-note { display: none; }
+  .stat-note { margin-top: 1px; font-size: 10px; }
   .average { padding: 9px 12px; }
   .average-sub { margin-top: 2px; }
   .average-value { font-size: 18px; }
   .average-result .stars { font-size: 11px; }
-  .book-grid { grid-template-columns: 1fr; }
+  .book-grid { grid-template-columns: 1fr; min-height: 0; }
   .library-head { align-items: center; gap: 6px; margin-bottom: 8px; }
   .library-head h2 { font-size: 15px; }
   .count { margin-left: 4px; font-size: 10px; }
@@ -601,11 +602,19 @@ body { background: var(--bg); color: var(--ink); }
   .cover { height: 98px; }
 }
 @media (max-width: 370px) {
+  .app { padding-inline: 9px; }
+  .stats-panel, .books-panel { padding: 10px; }
   .book { padding: 12px; gap: 10px; }
   .cover { flex-basis: 65px; height: 100px; }
   .status { font-size: 8px; }
   .top-right > span:first-child { display: none; }
   .tab { font-size: 11px; padding-inline: 6px; }
+}
+@media (max-width: 420px) {
+  .modal-backdrop { padding: 10px; }
+  .modal { padding: 18px; border-radius: 14px; }
+  .modal-head { margin-bottom: 16px; }
+  .form-actions { gap: 7px; }
 }
 @media (max-height: 700px) and (min-width: 651px) {
   .app { padding-top: 10px; padding-bottom: 8px; }

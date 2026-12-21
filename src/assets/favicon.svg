@@ -1,5 +1,14 @@
+<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <rect width="48" height="48" rx="12" fill="#0F5F58"/>
   <path d="M11 12h25v25H17a6 6 0 0 0-6 6V12Z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
   <path d="M11 12v31m11-24h9m-9 6h9m-9 6h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.5"/>
+=======
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="17" fill="#242b3b"/>
+  <path d="M14 19.5c7.2-2.3 13.2-.9 18 3.2v25c-4.8-4.1-10.8-5.5-18-3.2v-25Z" fill="#fff"/>
+  <path d="M50 19.5c-7.2-2.3-13.2-.9-18 3.2v25c4.8-4.1 10.8-5.5 18-3.2v-25Z" fill="#eef0ff"/>
+  <path d="M32 22.7v25" fill="none" stroke="#5667d8" stroke-linecap="round" stroke-width="3"/>
+  <path d="M20 28c3.5-.3 6.4.4 9 2.1M20 34c3.5-.3 6.4.4 9 2.1M44 28c-3.5-.3-6.4.4-9 2.1M44 34c-3.5-.3-6.4.4-9 2.1" fill="none" stroke="#aeb5c5" stroke-linecap="round" stroke-width="1.7"/>
+>>>>>>> origin/main
 </svg>
