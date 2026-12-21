@@ -1,4 +1,4 @@
-const DEPLOYED_API_URL = "https://book-tracker-jupn.onrender.com/books";
+const DEPLOYED_API_URL = "https://book-tracker-api-1.onrender.com/books";
 
 function getApiUrl() {
   if (globalThis.BOOK_TRACKER_API_URL) return globalThis.BOOK_TRACKER_API_URL;
@@ -17,8 +17,15 @@ async function request(url, options = {}) {
   });
 
   if (!response.ok) {
+    let payload = {};
+    try {
+      payload = await response.json();
+    } catch {
+      // Keep the HTTP status even when the service does not return JSON.
+    }
     const error = new Error(`Request failed with status ${response.status}`);
     error.status = response.status;
+    error.errors = payload.errors;
     throw error;
   }
 

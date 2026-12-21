@@ -72,7 +72,7 @@ After starting the local frontend and API, check these interactions in a browser
 
 ## Deployment
 
-The frontend uses the deployed service URL configured in `src/js/api.js` by default. Update `DEPLOYED_API_URL` there if the API service URL changes.
+The frontend uses the deployed `/books` endpoint configured in `src/js/api.js` by default. Update `DEPLOYED_API_URL` there if the API service URL changes.
 
 ### Keep Render book data across restarts
 
@@ -80,7 +80,8 @@ Render's normal service filesystem is temporary. To keep JSON Server's file-back
 
 1. Attach a Render persistent disk to the JSON Server web service with mount path `/var/data`.
 2. Add the environment variable `BOOK_TRACKER_DATA_DIR=/var/data` to that service.
-3. Set the service start command to `npm start` and redeploy.
+3. Add `FRONTEND_ORIGIN=https://book-tracker-sand-xi.vercel.app` to the service, without a trailing slash.
+4. Set the service start command to `npm start` and redeploy.
 
 The `npm start` server writes its database to `$BOOK_TRACKER_DATA_DIR/db.json`. It copies the repository's `db.json` seed into the disk only when that file does not already exist, so restarts and redeploys do not replace saved records. Locally, `npm run server` uses `.data/db.json` for the same reason; the folder is ignored by Git. Make sure the Render service has a persistent disk mounted at the configured path. Without one, Render can still discard its filesystem during redeploys.
 

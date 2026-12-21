@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f7f9">
-    <title>Book Tracker — Reading Dashboard</title>
+    <meta name="theme-color" content="#111B2B">
+    <title>Book Tracker | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg">
     <link rel="stylesheet" href="./src/css/output.css">
 </head>
 <body>
     <main class="app">
         <header class="topbar">
-            <a class="brand" href="index.html" aria-label="Book Tracker home"><span class="brand-icon" aria-hidden="true">▤</span><span>book<span class="brand-light">tracker</span></span></a>
+            <a class="brand" href="index.html" aria-label="Book Tracker home"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M11 12h25v25H17a6 6 0 0 0-6 6V12Z"/><path d="M11 12v31m11-24h9m-9 6h9m-9 6h9"/></svg></span><span>book<span class="brand-light">tracker</span></span></a>
             <div class="top-right">
                 <span>My reading space</span>
                 <div class="profile-wrap">
@@ -22,26 +26,28 @@
             </div>
         </header>
 
-        <div class="dashboard-layout">
-            <aside class="panel stats-panel" aria-labelledby="page-title">
         <section class="intro" aria-labelledby="page-title">
-            <div><p class="eyebrow">Your personal library</p><h1 id="page-title">Your Reading Journey</h1><p class="sub">Keep track of what you read and what comes next.</p></div>
+            <div><p class="eyebrow">Your personal library</p><h1 id="page-title">Your Reading Journey</h1><p class="sub">Keep track of what you read and what comes next.</p></div><button class="primary" id="addBtn" type="button">+ Add a book</button>
         </section>
+        <div class="dashboard-layout">
+            <aside class="panel stats-panel" aria-label="Reading overview">
+        <p class="reading-summary" id="readingSummary" aria-live="polite">Your library is ready for its next chapter.</p>
         <section class="stats" aria-label="Reading statistics">
             <article class="stat"><div class="stat-head"><span>Total books</span><span class="stat-icon" aria-hidden="true">▤</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-note">In your library</div></article>
             <article class="stat"><div class="stat-head"><span>To read</span><span class="stat-icon" aria-hidden="true">◷</span></div><div class="stat-number" id="toReadCount">0</div><div class="stat-note">Waiting on your list</div></article>
             <article class="stat"><div class="stat-head"><span>Currently reading</span><span class="stat-icon" aria-hidden="true">◧</span></div><div class="stat-number" id="readingCount">0</div><div class="stat-note">Books in progress</div></article>
             <article class="stat"><div class="stat-head"><span>Finished</span><span class="stat-icon" aria-hidden="true">✓</span></div><div class="stat-number" id="finishedCount">0</div><div class="stat-note">Books completed</div></article>
         </section>
-        <section class="panel average" aria-label="Average rating">
+        <section class="panel average stat" aria-label="Average rating">
             <div><div class="average-title">Average rating <span class="gold" aria-hidden="true">✦</span></div><div class="average-sub">Your rating across finished books</div></div>
             <div class="average-result"><div class="average-value" id="averageRating">0.0 <span>/ 5</span></div><div class="stars" id="averageStars" aria-label="No ratings yet">☆☆☆☆☆</div></div>
         </section>
             </aside>
         <section class="panel books-panel" aria-labelledby="library-title">
-            <div class="library-head"><h2 id="library-title">My Books <span class="count" id="visibleCount">0 books</span></h2><button class="primary" id="addBtn" type="button">+ Add a book</button></div>
+            <div class="library-head"><h2 id="library-title">My Books <span class="count" id="visibleCount">0 books</span></h2></div>
             <div class="notice error error-notice" id="errorNotice" role="alert" hidden><span id="errorMessage">Unable to connect to the server.</span><button class="retry-button" id="retryBtn" type="button">Retry</button></div>
             <div class="controls">
+                <label class="search-control"><span class="sr-only">Search by title or author</span><input id="searchInput" type="search" autocomplete="off" placeholder="Search title or author"></label>
                 <div class="tabs" role="group" aria-label="Filter books">
                     <button class="tab active" type="button" data-filter="all" aria-pressed="true">All books</button>
                     <button class="tab" type="button" data-filter="to-read" aria-pressed="false">To read</button>
@@ -57,24 +63,33 @@
                     <option value="rating-asc">Rating: lowest first</option>
                 </select></div>
             </div>
+            <div class="genre-heading">Genre</div>
+            <div class="genre-filters" id="genreFilters" role="group" aria-label="Filter by genre"></div>
             <div class="book-grid" id="bookGrid" aria-live="polite"></div>
         </section>
-
         </div>
         <p class="footer-note">A little progress each day adds up to a lot of pages. Cover images from <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>.</p>
     </main>
 
     <div class="modal-backdrop" id="modalBackdrop" hidden>
-        <form class="modal" id="bookForm" aria-labelledby="modalTitle">
+        <form class="modal" id="bookForm" aria-labelledby="modalTitle" novalidate>
             <div class="modal-head"><h2 id="modalTitle">Add a book</h2><button type="button" class="close" id="closeModal" aria-label="Close dialog">×</button></div>
+            <p class="modal-helper">Dates are filled in automatically when the status changes.</p>
             <p class="notice error form-error" id="formError" role="alert" hidden></p>
-            <div class="field"><label for="titleInput">Book title</label><input id="titleInput" name="title" required maxlength="90" placeholder="e.g. Atomic Habits"></div>
-            <div class="field"><label for="authorInput">Author</label><input id="authorInput" name="author" required maxlength="70" placeholder="e.g. James Clear"></div>
+            <div class="field"><label for="titleInput">Book title</label><input id="titleInput" name="title" maxlength="200" placeholder="e.g. Atomic Habits"></div>
+            <div class="field"><label for="authorInput">Author</label><input id="authorInput" name="author" maxlength="120" placeholder="e.g. James Clear"></div>
             <div class="field"><label id="statusInputLabel" for="statusInput">Reading status</label><select id="statusInput" name="status" aria-labelledby="statusInputLabel"><option value="to-read">To read</option><option value="reading">Reading</option><option value="finished">Finished</option></select></div>
             <div class="field"><label id="ratingInputLabel" for="ratingInput">Rating <span class="field-hint">(finished books only)</span></label><select id="ratingInput" name="rating" aria-labelledby="ratingInputLabel"><option value="0">Not rated</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div>
+            <div class="field"><label id="genreInputLabel" for="genreInput">Genre</label><select id="genreInput" name="genre" aria-labelledby="genreInputLabel"><option>Fiction</option><option>Nonfiction</option><option>Literary Fiction</option><option>Contemporary Fiction</option><option>Historical Fiction</option><option>Classics</option><option>Mystery</option><option>Crime</option><option>True Crime</option><option>Thriller</option><option>Suspense</option><option>Romance</option><option>Fantasy</option><option>Epic Fantasy</option><option>Science Fiction</option><option>Speculative Fiction</option><option>Magical Realism</option><option>Dystopian</option><option>Horror</option><option>Paranormal</option><option>Adventure</option><option>Western</option><option>War</option><option>Urban Fiction</option><option>LGBTQ+</option><option>Humor &amp; Satire</option><option>Short Stories</option><option>Poetry</option><option>Drama</option><option>Young Adult</option><option>Children&#39;s</option><option>Middle Grade</option><option>Graphic Novel</option><option>Comics</option><option>Manga</option><option>Mythology &amp; Folklore</option><option>African Literature</option><option>Asian Literature</option><option>Indigenous Literature</option><option>Memoir</option><option>Biography</option><option>Autobiography</option><option>History</option><option>Philosophy</option><option>Religion &amp; Spirituality</option><option>Self-help</option><option>Personal Development</option><option>Productivity</option><option>Psychology</option><option>Sociology</option><option>Politics</option><option>Science</option><option>Nature &amp; Environment</option><option>Technology</option><option>Business</option><option>Economics</option><option>Finance</option><option>Education</option><option>Travel</option><option>Food &amp; Cooking</option><option>Art &amp; Photography</option><option>Architecture &amp; Design</option><option>Health &amp; Fitness</option><option>Medical</option><option>Sports</option><option>Parenting &amp; Family</option><option>Crafts &amp; Hobbies</option><option>Language &amp; Linguistics</option><option>Anthology</option><option>Essays</option><option>Reference</option><option>Other</option></select></div>
+            <div class="field"><label for="totalPagesInput">Total pages</label><input id="totalPagesInput" name="totalPages" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="e.g. 320"></div>
+            <div class="field"><label for="currentPageInput">Current page</label><input id="currentPageInput" name="currentPage" type="number" min="0" max="10000" step="1" inputmode="numeric" value="0"></div>
+            <div class="field date-fields"><label for="startDateInput">Start date</label><input id="startDateInput" name="startDate" type="date" readonly></div>
+            <div class="field date-fields"><label for="finishDateInput">Finish date</label><input id="finishDateInput" name="finishDate" type="date" readonly></div>
+            <div class="field"><label for="notesInput">Notes <span class="field-hint">(up to 2,000 characters)</span></label><textarea id="notesInput" name="notes" maxlength="2000" rows="4" placeholder="Your thoughts, favorite quotes, or reading notes"></textarea></div>
             <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" id="saveBtn" type="submit">Save book</button></div>
         </form>
     </div>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
     <script type="module" src="./src/js/app.js"></script>
 </body>
 </html>
