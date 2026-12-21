@@ -74,7 +74,6 @@ server.use((request, response, next) => {
 });
 
 server.use(jsonServer.defaults({ noCors: true }));
-<<<<<<< HEAD
 server.use(jsonServer.bodyParser);
 server.use((request, response, next) => {
   const isBookWrite = ["POST", "PUT", "PATCH"].includes(request.method)
@@ -95,8 +94,6 @@ server.use((request, response, next) => {
   request.body = applyStatusDateRules(request.body, previousBook);
   return next();
 });
-=======
->>>>>>> origin/main
 server.use(router);
 
 const port = Number(process.env.PORT) || 3000;
