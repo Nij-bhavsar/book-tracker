@@ -65,7 +65,7 @@ After starting the local frontend and API, check these interactions in a browser
 2. Open the profile menu with the `N` button; close it by clicking outside and with Escape.
 3. Add a book, try a whitespace-only title, then add a finished book with a rating.
 4. Edit a book and verify its creation date sort position is preserved.
-5. Cancel a delete confirmation, then confirm another deletion.
+5. Delete a book and use the Undo toast before it expires; delete another and let the six-second timeout commit it.
 6. Try each status tab and sort option, then reload and check the selected sort persists.
 7. Check the empty-library view and stop the API to check the server-error message.
 8. Review the layout at desktop, tablet, and narrow mobile widths.
